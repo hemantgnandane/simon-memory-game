@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simon Says Pro — Interactive Memory Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <div class="stars-bg"></div>
+  
+  <div class="game-wrapper">
+    <header class="header">
+      <h1 id="level-title">SIMON PRO</h1>
+      <p class="subtitle" id="status-text">Press <strong>START</strong> or any key to begin!</p>
+    </header>
+
+    <!-- Scoreboard -->
+    <div class="scoreboard">
+      <div class="score-box">
+        <span class="label">LEVEL</span>
+        <span class="value" id="current-level">0</span>
+      </div>
+      <div class="score-box">
+        <span class="label">HIGH SCORE</span>
+        <span class="value" id="high-score">0</span>
+      </div>
+      <div class="score-box">
+        <span class="label">STREAK</span>
+        <span class="value" id="current-streak">0</span>
+      </div>
+    </div>
+
+    <!-- Mode Selectors -->
+    <div class="controls-bar">
+      <button class="mode-btn active" data-mode="classic">Classic</button>
+      <button class="mode-btn" data-mode="strict">Strict Mode ⚠️</button>
+      <button class="mode-btn" data-mode="speed">Hyper Speed ⚡</button>
+    </div>
+
+    <!-- Simon Game Circle Board -->
+    <div class="board-container">
+      <div class="simon-board">
+        <div class="pad green" id="green" data-color="green">
+          <span class="key-hint">Q / 1</span>
+        </div>
+        <div class="pad red" id="red" data-color="red">
+          <span class="key-hint">W / 2</span>
+        </div>
+        <div class="pad yellow" id="yellow" data-color="yellow">
+          <span class="key-hint">A / 3</span>
+        </div>
+        <div class="pad blue" id="blue" data-color="blue">
+          <span class="key-hint">S / 4</span>
+        </div>
+        
+        <!-- Center Console -->
+        <div class="center-console">
+          <div class="console-logo">SIMON</div>
+          <button id="start-btn" class="start-btn">START</button>
+          <div class="indicator-led" id="led"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instructions / Shortcuts -->
+    <footer class="footer">
+      <p>💡 <strong>Keyboard Controls:</strong> [Q / 1] Green &bull; [W / 2] Red &bull; [A / 3] Yellow &bull; [S / 4] Blue &bull; [Space] Start</p>
+      <p class="credit">Built with ❤️ by <strong>Hemant Nandane</strong></p>
+    </footer>
+  </div>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
